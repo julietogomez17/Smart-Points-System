@@ -320,7 +320,7 @@ const PointsHistoryPage = () => {
             </div>
 
             <div>
-              <span>Total Spent</span>
+              <span>Total Points Redeemed</span>
 
               <strong>
                 {formatNumber(summary.total_spent)}
