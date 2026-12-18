@@ -396,7 +396,7 @@ function AdminAnalyticsPage() {
     print layout and hide the sidebar/buttons.
   */
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
   try {
     
 
@@ -415,6 +415,21 @@ function AdminAnalyticsPage() {
     const muted = [105, 121, 143];
 
     let y = 15;
+    const logo = new Image();
+
+await new Promise((resolve, reject) => {
+  logo.onload = resolve;
+  logo.onerror = reject;
+  logo.src = '/CitiPoints%20Mandaue%20City%20Logo.png';
+});
+
+const logoCanvas = document.createElement('canvas');
+logoCanvas.width = logo.naturalWidth;
+logoCanvas.height = logo.naturalHeight;
+
+logoCanvas.getContext('2d').drawImage(logo, 0, 0);
+
+const logoData = logoCanvas.toDataURL('image/png');
 
     /* =====================================================
        HELPER - PAGE HEADER
@@ -576,6 +591,42 @@ function AdminAnalyticsPage() {
     );
 
     pdf.setFont('helvetica', 'bold');
+    // CitiPoints logo container
+const logoBoxWidth = 58;
+const logoBoxHeight = 16;
+const logoBoxX = pageWidth - margin - logoBoxWidth;
+const logoBoxY = 3;
+
+// White background for logo visibility
+pdf.setFillColor(255, 255, 255);
+
+pdf.roundedRect(
+  logoBoxX,
+  logoBoxY,
+  logoBoxWidth,
+  logoBoxHeight,
+  2,
+  2,
+  'F'
+);
+
+// Preserve original logo proportions
+const logoScale = Math.min(
+  (logoBoxWidth - 4) / logo.naturalWidth,
+  (logoBoxHeight - 4) / logo.naturalHeight
+);
+
+const logoWidth = logo.naturalWidth * logoScale;
+const logoHeight = logo.naturalHeight * logoScale;
+
+pdf.addImage(
+  logoData,
+  'PNG',
+  logoBoxX + (logoBoxWidth - logoWidth) / 2,
+  logoBoxY + (logoBoxHeight - logoHeight) / 2,
+  logoWidth,
+  logoHeight
+);
     pdf.setFontSize(21);
     pdf.setTextColor(255, 255, 255);
 
